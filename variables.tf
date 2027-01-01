@@ -3,7 +3,6 @@ variable "custom_ssls" {
 Map of custom_ssls, attributes below
 Required:
     - certificate
-    - private_key
     - zone_id
 Optional:
     - bundle_method
@@ -11,12 +10,12 @@ Optional:
     - deploy
     - geo_restrictions
     - policy
+    - private_key
     - type
 EOT
 
   type = map(object({
     certificate   = string
-    private_key   = string
     zone_id       = string
     bundle_method = optional(string)
     custom_csr_id = optional(string)
@@ -24,8 +23,9 @@ EOT
     geo_restrictions = optional(object({
       label = optional(string)
     }))
-    policy = optional(string)
-    type   = optional(string)
+    policy      = optional(string)
+    private_key = optional(string)
+    type        = optional(string)
   }))
 }
 
